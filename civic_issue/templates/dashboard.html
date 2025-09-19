@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Civic - Build Better Communities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+ 
+  <script>
+    fetch("http://localhost:3000./api/message")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("msg").innerText = data.message;
+      })
+      .catch(err => console.error(err));
+  </script>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e6ed;
+            background-color: #0f1419;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 1rem 0;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        #sub {
+            color: #64ffda;
+            font-size: 1.1rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff10" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-inner {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        #h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #64ffda, #bb86fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        #h2 {
+            font-size: 1.5rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+            color: #64ffda;
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            color: #b0bec5;
+        }
+
+        .hero-action {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn1, .btn2 {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn1 {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn2 {
+            background: transparent;
+            color: #64ffda;
+            border: 2px solid #64ffda;
+        }
+
+        .btn1:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn2:hover {
+            background: #64ffda;
+            color: #0f1419;
+            transform: translateY(-3px);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #0f1419;
+        }
+
+        .stat-card {
+            text-align: center;
+            background: linear-gradient(145deg, #1a202c, #2d3748);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid #2d3748;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card:nth-child(1) .stat-icon { color: #64ffda; }
+        .stat-card:nth-child(2) .stat-icon { color: #4caf50; }
+        .stat-card:nth-child(3) .stat-icon { color: #ff9800; }
+        .stat-card:nth-child(4) .stat-icon { color: #bb86fc; }
+
+        .stat-num h1 {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: #8a95a5;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            background: #0f1419;
+        }
+
+        .left, .right {
+            background: linear-gradient(145deg, #1a202c, #2d3748);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid #2d3748;
+        }
+
+        .left h3, .right h2 {
+            color: #64ffda;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .left p, .right .subtext {
+            color: #8a95a5;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #e0e6ed;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        select, textarea, input[type="email"] {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #2d3748;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #1a202c;
+            color: #e0e6ed;
+        }
+
+        select:focus, textarea:focus, input:focus {
+            outline: none;
+            border-color: #64ffda;
+            background: #2d3748;
+            box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+        }
+
+        select option {
+            background: #1a202c;
+            color: #e0e6ed;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .drag-photo {
+            border: 2px dashed #4a5568;
+            border-radius: 8px;
+            padding: 2.5rem;
+            text-align: center;
+            background: #1a202c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .drag-photo:hover {
+            border-color: #64ffda;
+            background: #2d3748;
+        }
+
+        .drag-photo i {
+            font-size: 2.5rem;
+            color: #64ffda;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .drag-photo p {
+            color: #8a95a5;
+            margin-bottom: 1rem;
+        }
+
+        .photo-btn {
+            background: linear-gradient(45deg, #bb86fc, #64ffda);
+            color: #0f1419;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #4caf50, #45a049);
+            color: white;
+            padding: 1.25rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .report-card {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(145deg, #1a202c, #2d3748);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #2d3748;
+            transition: transform 0.3s ease;
+        }
+
+        .report-card:hover {
+            transform: translateX(5px);
+            border-color: #64ffda;
+        }
+
+        .report-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #2d3748;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag.category {
+            background: linear-gradient(45deg, #64ffda, #4db6ac);
+            color: #0f1419;
+        }
+
+        .tag.in-progress {
+            background: linear-gradient(45deg, #ff9800, #f57c00);
+            color: white;
+        }
+
+        .tag.submitted {
+            background: linear-gradient(45deg, #4caf50, #388e3c);
+            color: white;
+        }
+
+        .report-details h3 {
+            color: #e0e6ed;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .report-details .time {
+            color: #8a95a5;
+            font-size: 0.9rem;
+        }
+
+        .dashboard {
+            background: linear-gradient(135deg, #0f1419 0%, #1a202c 100%);
+            padding: 4rem 2rem;
+            border-top: 1px solid #2d3748;
+        }
+
+        .dashboard-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard h2 {
+            color: #64ffda;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .dashboard > .dashboard-content > p {
+            color: #8a95a5;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .search-box, .dropdown {
+            padding: 1rem;
+            border: 2px solid #2d3748;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #1a202c;
+            color: #e0e6ed;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus, .dropdown:focus {
+            border-color: #64ffda;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+        }
+
+        .search-box {
+            flex: 2;
+            min-width: 250px;
+        }
+
+        .dropdown {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .dropdown option {
+            background: #1a202c;
+            color: #e0e6ed;
+        }
+
+        .map-section {
+            background: linear-gradient(145deg, #1a202c, #2d3748);
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border: 1px solid #2d3748;
+        }
+
+        .map-section h2 {
+            color: #64ffda;
+            margin-bottom: 1rem;
+        }
+
+        .map-section p {
+            color: #8a95a5;
+            margin-bottom: 2rem;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(145deg, #0f1419, #1a202c);
+            height: 400px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #64ffda;
+            border: 2px dashed #2d3748;
+        }
+
+        .map-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #64ffda;
+        }
+
+        .map-placeholder p {
+            color: #8a95a5;
+            margin-bottom: 0.5rem;
+        }
+
+        .helper-text {
+            font-size: 0.9rem;
+            color: #64ffda;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+
+        input[type="file"] {
+            background: #1a202c;
+            color: #e0e6ed;
+            border: 2px solid #2d3748;
+            border-radius: 8px;
+            padding: 0.75rem;
+        }
+
+        ::placeholder {
+            color: #4a5568;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a202c;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2d3748;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a5568;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-action {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-bar {
+                flex-direction: column;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            #h1 {
+                font-size: 2rem;
+            }
+
+            .left, .right {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="navbar">
+            <div id="sub">Better Communication</div>
+        </div>
+    </nav>
+    
+
+<section class="dashboard">
+    <div class="dashboard-content">
+        <h2>Public Dashboard</h2>
+        <p>See all reported issues in your community, track their progress, and add your voice to existing reports. Transparency builds trust and helps prioritize what matters most.</p>
+
+        <div class="filter-bar">
+            <input type="text" class="search-box" placeholder="Search issues by location or description...">
+            <select class="dropdown">
+                <option>Category</option>
+                <option>Road</option>
+                <option>Water</option>
+                <option>Electricity</option>
+                <option>Garbage</option>
+            </select>
+            <select class="dropdown">
+                <option>Status</option>
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+            </select>
+        </div>
+
+        <div class="map-section">
+            <h2>Interactive Map</h2>
+            <p>Click on map markers to see issue details and location</p>
+            <div class="map-placeholder">
+                <i class="fa-solid fa-map-marked-alt"></i>
+                <p>Interactive map showing all reported issues</p>
+                <p style="font-size: 0.9rem;">Real implementation would use Google Maps or OpenStreetMap</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    
+</body>
+</html>
